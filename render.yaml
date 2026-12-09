@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: nuclea-dashboard-esg
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python dashboard.py
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.0
+      - key: DASHBOARD_HOST
+        value: 0.0.0.0
